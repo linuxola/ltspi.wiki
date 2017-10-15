@@ -77,12 +77,15 @@ Change directory to /var/lib/tftpboot/
 cd /var/lib/tftpboot/
 ```
  
-Check out firmware for Raspberry Pi from their Github repository’s next branch
+Download the correct firmware for Raspberry Pi from Github unzip and extract it
  
 ```
-svn co -r 768 https://github.com/raspberrypi/firmware/branches/next/boot/ .
+wget https://github.com/Hexxeh/rpi-firmware/archive/1aafa469e2c5b0f39fee5ca7648114ac176a9372.zip
+unzip 1aafa469e2c5b0f39fee5ca7648114ac176a9372.zip
+mv rpi-firmware-1aafa469e2c5b0f39fee5ca7648114ac176a9372/* .
+rmdir rpi-firmware-1aafa469e2c5b0f39fee5ca7648114ac176a9372
 ```
-_The revision 768 had to be added because at the moment newer revisions don't work with the current kernel 4.4.0-1034-raspi2_
+_This step is in combination with the flashing of the firmware (s. Prerequisites) evident or the lts 16.04 kernels won't boot._
  
 Create symbolic links from kernel in /var/lib/tftpboot. It is important, that the symlink’s destination is relative to this  folder. Otherwise the tftp server’s chroot cannot follow it!
 
